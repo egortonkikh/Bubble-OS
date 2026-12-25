@@ -1,0 +1,16 @@
+# Текстовые файлы — LF во всех ОС
+* text=auto eol=lf
+
+# Явно бинарные форматы
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.iso binary
+*.img binary
+*.vdi binary
+*.vmdk binary
