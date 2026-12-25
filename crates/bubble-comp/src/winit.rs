@@ -125,9 +125,22 @@ pub fn init_winit(
                         state.popups.cleanup();
                         let _ = display.flush_clients();
 
+                        // --- Panel rendering (Softform theme) ---
+                        // Panel will be drawn in future iteration with actual GLES rendering
+                        // For now, just note that panel rendering is pending
+                        let _panel_h: i32 = 32;
+                        let _panel_w: i32 = 800;
+
                         // Ask for redraw to schedule new frame.
                         // The framebuffer is dropped here, releasing the mutable borrow.
                     }
+
+                    // Panel rendering block - deferred to future iteration
+                    // {
+                    //     let (_panel_renderer, mut _panel_framebuffer) = backend.bind().unwrap();
+                    //     // Draw panel background here in future iteration
+                    //     // drop(_panel_framebuffer);
+                    // }
 
                     backend.window().request_redraw();
                 }

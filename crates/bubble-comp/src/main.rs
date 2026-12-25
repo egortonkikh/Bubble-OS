@@ -12,6 +12,8 @@ mod decorations;
 mod grabs;
 mod handlers;
 mod input;
+mod panel;
+mod settings;
 mod state;
 mod winit;
 
@@ -22,6 +24,7 @@ use smithay::reexports::{
 use tracing::info;
 
 pub use state::BubbleComp;
+pub use settings::{CpuUsage, CpuStats, CpuHistory, read_cpu_stats, compute_cpu_usage};
 
 /// Данные, которые calloop передаёт в каждый callback события.
 pub struct CalloopData {

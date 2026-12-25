@@ -7,10 +7,8 @@
 //! `render_output` pipeline. This module defines the decoration geometry
 //! and state used by the compositor.
 
-use smithay::{
-    utils::{Physical, Point, Rectangle, Size},
-};
 use crate::state::BubbleComp;
+use smithay::utils::{Physical, Point, Rectangle, Size};
 
 /// Geometry constants for window decorations (Softform light theme).
 pub mod geometry {
@@ -63,11 +61,7 @@ pub struct DecorationElement {
 
 impl DecorationElement {
     /// Create a new decoration element for the given window.
-    pub fn new(
-        client_rect: Rectangle<i32, Physical>,
-        title: String,
-        active: bool,
-    ) -> Self {
+    pub fn new(client_rect: Rectangle<i32, Physical>, title: String, active: bool) -> Self {
         Self {
             client_rect,
             title,
@@ -84,10 +78,7 @@ impl DecorationElement {
     pub fn title_bar_rect(&self) -> Rectangle<i32, Physical> {
         Rectangle::new(
             Point::new(self.client_rect.loc.x, self.client_rect.loc.y),
-            Size::new(
-                self.client_rect.size.w,
-                geometry::TITLE_BAR_HEIGHT,
-            ),
+            Size::new(self.client_rect.size.w, geometry::TITLE_BAR_HEIGHT),
         )
     }
 
@@ -100,7 +91,10 @@ impl DecorationElement {
             ),
             Size::new(
                 self.client_rect.size.w,
-                self.client_rect.size.h.saturating_sub(geometry::TITLE_BAR_HEIGHT),
+                self.client_rect
+                    .size
+                    .h
+                    .saturating_sub(geometry::TITLE_BAR_HEIGHT),
             ),
         )
     }
