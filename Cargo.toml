@@ -1,0 +1,20 @@
+[workspace]
+members = ["crates/bubble-comp", "crates/bubble-motion"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+bitflags = "2.2.1"
+smithay = { version = "0.7.1", default-features = false }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

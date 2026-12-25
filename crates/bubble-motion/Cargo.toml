@@ -1,0 +1,6 @@
+[package]
+name = "bubble-motion"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Пружинная физика для анимаций Bubble OS"
