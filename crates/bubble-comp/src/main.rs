@@ -8,6 +8,7 @@
 //! примера `smallvil` проекта Smithay v0.7.1 (лицензия MIT, см.
 //! `third_party/smithay-LICENSE.txt` и `THIRD_PARTY_NOTICES.md`).
 
+mod decorations;
 mod grabs;
 mod handlers;
 mod input;

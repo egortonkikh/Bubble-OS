@@ -1,3 +1,13 @@
+//! Bubble Comp — композитор Bubble OS.
+//!
+//! Сейчас умеет запускаться как вложенное окно в существующей
+//! Wayland-сессии (backend `winit`), принимать Wayland-клиентов и управлять
+//! плавающими окнами: фокус, перемещение, изменение размера.
+//!
+//! Модули `state`, `winit`, `input`, `grabs` и `handlers` адаптированы из
+//! примера `smallvil` проекта Smithay v0.7.1 (лицензия MIT, см.
+//! `third_party/smithay-LICENSE.txt` и `THIRD_PARTY_NOTICES.md`).
+
 use std::time::Duration;
 
 use smithay::{
@@ -77,11 +87,13 @@ pub fn init_winit(
                 }
                 WinitEvent::Input(event) => state.process_input_event(event),
                 WinitEvent::Redraw => {
-                    let size = backend.window_size();
-                    let damage = Rectangle::from_size(size);
+                    let _size = backend.window_size();
 
                     {
                         let (renderer, mut framebuffer) = backend.bind().unwrap();
+
+                        // Render the main output (windows + background).
+                        // Shadow and title-bar decorations will be added in a later phase.
                         smithay::desktop::space::render_output::<
                             _,
                             WaylandSurfaceRenderElement<GlesRenderer>,
@@ -99,30 +111,31 @@ pub fn init_winit(
                             CLEAR_COLOR,
                         )
                         .unwrap();
+
+                        state.space.elements().for_each(|window| {
+                            window.send_frame(
+                                &output,
+                                state.start_time.elapsed(),
+                                Some(Duration::ZERO),
+                                |_, _| Some(output.clone()),
+                            )
+                        });
+
+                        state.space.refresh();
+                        state.popups.cleanup();
+                        let _ = display.flush_clients();
+
+                        // Ask for redraw to schedule new frame.
+                        // The framebuffer is dropped here, releasing the mutable borrow.
                     }
-                    backend.submit(Some(&[damage])).unwrap();
 
-                    state.space.elements().for_each(|window| {
-                        window.send_frame(
-                            &output,
-                            state.start_time.elapsed(),
-                            Some(Duration::ZERO),
-                            |_, _| Some(output.clone()),
-                        )
-                    });
-
-                    state.space.refresh();
-                    state.popups.cleanup();
-                    let _ = display.flush_clients();
-
-                    // Ask for redraw to schedule new frame.
                     backend.window().request_redraw();
                 }
                 WinitEvent::CloseRequested => {
                     state.loop_signal.stop();
                 }
                 _ => (),
-            };
+            }
         })?;
 
     Ok(())
